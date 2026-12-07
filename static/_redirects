@@ -1,0 +1,5 @@
+# Retired Squarespace pages
+/home                 /                    301
+/home-page            /                    301
+/our-stories/tag/*    /our-stories         301
+/quiz-night           /news                301
