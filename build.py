@@ -26,7 +26,7 @@ NAV = [
 DONATE = "https://www.justgiving.com/charity/insulinomacharityuk"
 # Public contact address: change here once and every page updates.
 SITE_URL = "https://insulinoma.co.uk"
-LAUNCH = False  # set True when the domain moves to Netlify
+LAUNCH = True  # live on insulinoma.co.uk
 PUBLIC_EMAIL = "insulinoma@googlemail.com"
 
 HEADER = """<a class="skip" href="#main">Skip to content</a>
@@ -59,21 +59,46 @@ FOOTER = """<footer class="site-footer">
       </div>
       <p class="copyright">&copy; Insulinoma Charity UK 2007 to {year}. All rights reserved.</p>
     </div>
-    <form class="newsletter" aria-labelledby="nl-title" onsubmit="return false">
+    <form class="newsletter" id="newsletter-form" aria-labelledby="nl-title" method="post" action="https://assets.mailerlite.com/jsonp/2853432/forms/206236582755174061/subscribe">
       <h2 id="nl-title">Insulinoma newsletter</h2>
       <p class="intro">Receive our newsletter and updates about Insulinoma Charity UK support, events and charity activities by email.</p>
       <label for="nl-first">First name (optional)</label>
-      <input id="nl-first" name="first_name" type="text" autocomplete="given-name">
+      <input id="nl-first" name="fields[name]" type="text" autocomplete="given-name">
       <label for="nl-last">Last name (optional)</label>
-      <input id="nl-last" name="last_name" type="text" autocomplete="family-name">
+      <input id="nl-last" name="fields[last_name]" type="text" autocomplete="family-name">
       <label for="nl-email">Email address</label>
-      <input id="nl-email" name="email" type="email" autocomplete="email" required>
+      <input id="nl-email" name="fields[email]" type="email" autocomplete="email" required>
+      <input type="hidden" name="ml-submit" value="1">
+      <input type="hidden" name="anticsrf" value="true">
       <button class="btn btn--navy" type="submit">Subscribe by email</button>
+      <p class="nl-status" role="status" aria-live="polite" style="font-size:15px;text-align:center;margin:10px 0 0;font-weight:400;color:#00627C" hidden></p>
       <p class="small">By signing up, you agree to receive these emails from Insulinoma Charity UK. You can unsubscribe at any time. See our <a href="/privacy">privacy policy</a>.</p>
-      <!-- Preview only: to be connected to MailerLite before launch -->
     </form>
   </div>
 </footer>"""
+
+NL_JS = r"""// Sends the footer newsletter form to MailerLite without loading any MailerLite script,
+// so the site sets no cookies. Without JavaScript the form still posts normally.
+(function () {
+  var form = document.getElementById('newsletter-form');
+  if (!form || !window.fetch || !window.FormData) return;
+  var status = form.querySelector('.nl-status');
+  var button = form.querySelector('button[type="submit"]');
+  function show(msg) { status.textContent = msg; status.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    button.disabled = true;
+    fetch(form.action, { method: 'POST', body: new FormData(form), mode: 'no-cors' })
+      .then(function () {
+        form.reset();
+        show('Thank you. Please check your inbox and click the link in our email to confirm your subscription.');
+      })
+      .catch(function () {
+        show('Sorry, something went wrong. Please try again later.');
+      })
+      .then(function () { button.disabled = false; });
+  });
+})();"""
 
 PAGE = """<!doctype html>
 <html lang="en-GB">
@@ -95,6 +120,7 @@ PAGE = """<!doctype html>
 {body}
 </main>
 {footer}
+<script src="/assets/js/newsletter.js" defer></script>
 </body>
 </html>
 """
@@ -194,6 +220,7 @@ def build():
             header=HEADER.format(nav=nav_html(meta.get("nav", "")), donate=DONATE),
             body=body, footer=FOOTER.replace("{year}", "2026"))
         html = html.replace("{{EMAIL}}", PUBLIC_EMAIL)
+        html = html.replace('<script src="/assets/js/newsletter.js" defer></script>', "<script>\n" + NL_JS + "\n</script>")
         if meta.get("noindex"):
             html = html.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex\">")
         if meta.get("file"):
