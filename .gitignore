@@ -1,0 +1,9 @@
+# Built output: Netlify builds this itself
+dist/
+# Private: not for publishing
+reference-files/
+archive/
+# Working screenshots
+/*.png
+__pycache__/
+.DS_Store
