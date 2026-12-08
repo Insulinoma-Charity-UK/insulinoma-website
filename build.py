@@ -143,12 +143,47 @@ MED_NAV = [
 
 ARROW = '<span class="arrow" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#003F4E" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
 
+# Story photos: page slug -> (static/assets/img/story-<file>.webp, person's name).
+# Stories not listed here show the placeholder silhouette.
+STORY_PHOTOS = {
+    "our-stories/teeclarke": ("tee", "Tee Clarke"),
+    "our-stories/alexspencerbrown": ("alex", "Alex Spencer-Brown"),
+    "our-stories/daniellewalker": ("danielle", "Danielle Walker"),
+    "our-stories/enola-wright": ("enola", "Enola Wright"),
+    "our-stories/2024/1/30/debbies-story": ("debbie", "Debbie"),
+    "our-stories/2020/2/21/paul-roberts-story": ("paul", "Paul Roberts"),
+    "our-stories/2016/12/3/marjories-story": ("marjorie", "Marjorie Brown"),
+    "our-stories/2016/12/3/paulas-story": ("paula", "Paula"),
+    "our-stories/2016/12/3/paulas-story-part-2": ("paula", "Paula"),
+    "our-stories/2016/12/3/fleurs-story": ("fleur", "Fleur"),
+    "our-stories/2016/12/3/grahams-story": ("graham", "Graham"),
+}
+
+def story_photo_html(slug, cls, size, eager=False, named=True):
+    """Round photo for a story. The placeholder has empty alt text because it
+    shows no one. On the story cards the name is already in the heading next
+    to the photo, so the cards use empty alt text too (named=False)."""
+    name, person = STORY_PHOTOS.get(slug, ("placeholder", ""))
+    alt = f"Photo of {person}" if person and named else ""
+    lazy = "" if eager else ' loading="lazy"'
+    return f'<img class="{cls}" src="/assets/img/story-{name}.webp" alt="{alt}" width="{size}" height="{size}"{lazy}>'
+
+def story_cards(body):
+    """Adds each story's photo to its card on the Our stories page. The
+    page's own wording is left exactly as written."""
+    return re.sub(
+        r'<a class="story-card" href="/([^"]+)">',
+        lambda m: m.group(0) + story_photo_html(m.group(1), "story-thumb", 88, named=False),
+        body)
+
 def medical_layout(meta, body):
     """Wraps locked medical content: page head, side menu and Next card. The
     content itself is inserted exactly as written in the source file."""
     slug = "/" + meta["slug"]
     icon = meta.get("icon")
     icon_html = f'<img src="/assets/img/{icon}.webp" alt="" width="80" height="96">' if icon else ""
+    if meta["slug"].startswith("our-stories/"):
+        icon_html = story_photo_html(meta["slug"], "story-head-photo", 96, eager=True)
     ph, pl = meta.get("parent", ["/about-insulinomas", "About insulinomas"])
     parent_li = f'<li><a href="{ph}">{pl}</a></li>' if ph != slug else ""
     head = f"""<div class="page-head">
@@ -212,6 +247,8 @@ def build():
             raise SystemExit(f"{f.name}: missing JSON header")
         meta = json.loads(m.group(1))
         body = text[m.end():]
+        if meta["slug"] == "our-stories":
+            body = story_cards(body)
         if meta.get("layout") == "medical":
             body = medical_layout(meta, body)
         title = meta["title"] if meta["slug"] == "" else f'{meta["title"]} | {SITE}'
