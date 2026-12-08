@@ -276,3 +276,7 @@ p{margin:0}
 .trustees li:has(.trustee-photo){display:flex;align-items:center;gap:18px}
 .trustee-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--white)}
 @media (max-width:520px){.trustee-photo{width:72px;height:72px}}
+/* Optional health-information consent tick box on the contact form */
+.contact-form .consent-check{display:flex;align-items:flex-start;gap:12px}
+.contact-form .consent-check input{width:22px;height:22px;flex:0 0 22px;margin:3px 0 0;padding:0;accent-color:var(--petrol)}
+.contact-form .consent-check label{margin:0}
