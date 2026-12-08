@@ -272,3 +272,7 @@ p{margin:0}
 /* Story photos: round thumbnails on the Our stories cards and in the head of each story page */
 .story-thumb{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--white)}
 .page-head img.story-head-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--white)}
+/* Trustee photos on the About us page */
+.trustees li:has(.trustee-photo){display:flex;align-items:center;gap:18px}
+.trustee-photo{flex:0 0 auto;width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--white)}
+@media (max-width:520px){.trustee-photo{width:72px;height:72px}}
