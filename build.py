@@ -227,6 +227,36 @@ def medical_layout(meta, body):
   </div>
 </div>"""
 
+# Tells search engines the site's name (shown above search results) and that
+# "Insulinoma Support Network" is the charity's former name. Home page only.
+SITE_NAME_JSONLD = '<script type="application/ld+json">' + json.dumps({
+    "@context": "https://schema.org",
+    "@graph": [
+        {
+            "@type": "WebSite",
+            "@id": SITE_URL + "/#website",
+            "name": SITE,
+            "alternateName": ["Insulinoma Support Network", "ICUK"],
+            "url": SITE_URL + "/",
+            "publisher": {"@id": SITE_URL + "/#organization"},
+        },
+        {
+            "@type": "NGO",
+            "@id": SITE_URL + "/#organization",
+            "name": SITE,
+            "alternateName": "Insulinoma Support Network",
+            "url": SITE_URL + "/",
+            "logo": SITE_URL + "/assets/img/logo.webp",
+            "foundingDate": "2007",
+            "description": "The first UK registered charity dedicated exclusively to supporting people affected by an insulinoma and related conditions. Registered charity number 1204926.",
+            "sameAs": [
+                "https://www.facebook.com/insulinoma/",
+                "https://www.instagram.com/insulinomacharity",
+            ],
+        },
+    ],
+}, ensure_ascii=False) + '</script>'
+
 def nav_html(current):
     out = []
     for label, href in NAV:
@@ -258,6 +288,8 @@ def build():
             body=body, footer=FOOTER.replace("{year}", "2026"))
         html = html.replace("{{EMAIL}}", PUBLIC_EMAIL)
         html = html.replace('<script src="/assets/js/newsletter.js" defer></script>', "<script>\n" + NL_JS + "\n</script>")
+        if meta["slug"] == "":
+            html = html.replace("</head>", SITE_NAME_JSONLD + "\n</head>", 1)
         if meta.get("noindex"):
             html = html.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex\">")
         if meta.get("file"):
