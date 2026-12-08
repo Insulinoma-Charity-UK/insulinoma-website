@@ -269,3 +269,6 @@ p{margin:0}
 .news-lead{grid-template-columns:1fr;gap:0}
 .news-lead__media img{aspect-ratio:1200/705;height:auto}
 .news-lead__body{padding:24px 28px 28px}
+/* Story photos: round thumbnails on the Our stories cards and in the head of each story page */
+.story-thumb{width:88px;height:88px;border-radius:50%;object-fit:cover;background:var(--white)}
+.page-head img.story-head-photo{width:96px;height:96px;border-radius:50%;object-fit:cover;background:var(--white)}
