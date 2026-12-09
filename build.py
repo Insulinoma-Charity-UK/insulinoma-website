@@ -230,7 +230,7 @@ def medical_layout(meta, body):
 # Fundraising Regulator badge, home page footer only. Embed code exactly as
 # issued in the Regulator's Registered Users' Area. Registration runs to
 # 28 February 2027: check the badge still validates after renewal.
-FR_BADGE = '<a href="https://www.fundraisingregulator.org.uk/validate?registrant=INSULINOMA+CHARITY+UK" class="fr-digital-badge" style="height: auto; width: 150px; text-decoration: none; display: inline-block;"><img src="https://www.fundraisingregulator.org.uk/fr-badge/5351bf2f-84f5-46cb-9d60-cc3ff21bada4/en/colour" width="100%" alt="Fundraising Regulator badge with validation link" loading="lazy"></a>'
+FR_BADGE = '<a href="https://www.fundraisingregulator.org.uk/validate?registrant=INSULINOMA+CHARITY+UK" class="fr-digital-badge" style="height: auto; width: 150px; text-decoration: none; display: inline-block;"><img src="https://www.fundraisingregulator.org.uk/fr-badge/5351bf2f-84f5-46cb-9d60-cc3ff21bada4/en/white" width="100%" alt="Fundraising Regulator badge with validation link" loading="lazy"></a>'
 BADGE_SLOT = '<div class="badges"><!-- Fundraising Regulator badge and insurer badge go here --></div>'
 
 # Tells search engines the site's name (shown above search results) and that
