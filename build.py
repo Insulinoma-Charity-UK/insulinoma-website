@@ -227,6 +227,12 @@ def medical_layout(meta, body):
   </div>
 </div>"""
 
+# Fundraising Regulator badge, home page footer only. Embed code exactly as
+# issued in the Regulator's Registered Users' Area. Registration runs to
+# 28 February 2027: check the badge still validates after renewal.
+FR_BADGE = '<a href="https://www.fundraisingregulator.org.uk/validate?registrant=INSULINOMA+CHARITY+UK" class="fr-digital-badge" style="height: auto; width: 150px; text-decoration: none; display: inline-block;"><img src="https://www.fundraisingregulator.org.uk/fr-badge/5351bf2f-84f5-46cb-9d60-cc3ff21bada4/en/colour" width="100%" alt="Fundraising Regulator badge with validation link" loading="lazy"></a>'
+BADGE_SLOT = '<div class="badges"><!-- Fundraising Regulator badge and insurer badge go here --></div>'
+
 # Tells search engines the site's name (shown above search results) and that
 # "Insulinoma Support Network" is the charity's former name. Home page only.
 SITE_NAME_JSONLD = '<script type="application/ld+json">' + json.dumps({
@@ -290,6 +296,8 @@ def build():
         html = html.replace('<script src="/assets/js/newsletter.js" defer></script>', "<script>\n" + NL_JS + "\n</script>")
         if meta["slug"] == "":
             html = html.replace("</head>", SITE_NAME_JSONLD + "\n</head>", 1)
+            assert html.count(BADGE_SLOT) == 1, "footer badge slot not found"
+            html = html.replace(BADGE_SLOT, '<div class="badges">' + FR_BADGE + '</div>')
         if meta.get("noindex"):
             html = html.replace("<meta charset=\"utf-8\">", "<meta charset=\"utf-8\">\n<meta name=\"robots\" content=\"noindex\">")
         if meta.get("file"):
